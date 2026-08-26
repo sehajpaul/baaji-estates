@@ -26,14 +26,32 @@ export default function HomePage() {
 
   return (
     <div style={{ paddingTop: '70px' }}>
-      {/* Hero */}
+      {/* Hero — with office background */}
       <div style={{
-        minHeight: '100vh', display: 'flex', alignItems: 'center',
-        background: 'linear-gradient(rgba(10,22,40,0.85), rgba(10,22,40,0.85)), url(/office.jpg) center/cover no-repeat',
-        padding: '0 4rem'
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        position: 'relative',
+        overflow: 'hidden',
+        background: '#0d1b2a'
       }}>
-        <div style={{ maxWidth: '700px' }}>
-          <p style={{ letterSpacing: '0.15em', fontSize: '0.82rem', opacity: 0.6, marginBottom: '1.5rem' }}>
+        {/* Background image with overlay */}
+        <div style={{
+          position: 'absolute', inset: 0,
+          backgroundImage: 'url(/office.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          opacity: 0.3
+        }} />
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(135deg, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.7) 100%)'
+        }} />
+
+        {/* Content */}
+        <div style={{ position: 'relative', zIndex: 1, padding: '0 4rem', maxWidth: '750px' }}>
+          <p style={{ letterSpacing: '0.15em', fontSize: '0.82rem', opacity: 0.6, marginBottom: '1.5rem', color: '#4a9eff' }}>
             BAAJI ESTATES — TRUSTED PROPERTY EXPERTS
           </p>
           <h1 style={{ fontSize: 'clamp(2.8rem, 7vw, 5.5rem)', fontWeight: 900, lineHeight: 1.05, marginBottom: '2rem' }}>
@@ -41,32 +59,35 @@ export default function HomePage() {
             <span style={{ color: 'transparent', WebkitTextStroke: '2px #1a56db' }}>DREAM</span><br />
             PROPERTY
           </h1>
-          <p style={{ fontSize: '1rem', opacity: 0.65, maxWidth: '480px', lineHeight: 1.75, marginBottom: '3rem' }}>
+          <p style={{ fontSize: '1rem', opacity: 0.7, maxWidth: '500px', lineHeight: 1.8, marginBottom: '3rem' }}>
             We connect buyers, sellers and renters with the right properties — every listing personally verified and approved by our expert team.
           </p>
           <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
             <Link to="/listings" style={{
               border: '2px solid white', padding: '14px 36px',
-              fontWeight: 700, letterSpacing: '0.1em', fontSize: '0.88rem'
+              fontWeight: 700, letterSpacing: '0.1em', fontSize: '0.88rem',
+              background: 'transparent', color: 'white'
             }}>BROWSE LISTINGS →</Link>
-            <Link to="/list-property" style={{ opacity: 0.65, letterSpacing: '0.1em', fontSize: '0.88rem', alignSelf: 'center' }}>
-              LIST YOUR PROPERTY →
-            </Link>
+            <Link to="/list-property" style={{
+              opacity: 0.7, letterSpacing: '0.1em', fontSize: '0.88rem',
+              alignSelf: 'center', color: 'white'
+            }}>LIST YOUR PROPERTY →</Link>
           </div>
         </div>
       </div>
 
       {/* Categories */}
-      <div style={{ background: '#0d1f3c', borderTop: '1px solid #1a2f4e', borderBottom: '1px solid #1a2f4e', padding: '3rem 4rem' }}>
-        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '2rem', letterSpacing: '0.05em' }}>BROWSE BY CATEGORY</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1rem' }}>
+      <div style={{ background: '#112240', borderTop: '1px solid #1e3a5f', borderBottom: '1px solid #1e3a5f', padding: '3rem 4rem' }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '2rem', letterSpacing: '0.05em' }}>BROWSE BY CATEGORY</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '1rem' }}>
           {categories.map(cat => (
             <Link key={cat.path} to={cat.path} style={{
-              background: '#0a1628', border: '1px solid #1a2f4e',
-              padding: '1.5rem 1rem', textAlign: 'center'
+              background: '#0d1b2a', border: '1px solid #1e3a5f',
+              padding: '1.5rem 1rem', textAlign: 'center',
+              transition: 'border-color 0.2s, background 0.2s'
             }}>
-              <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{cat.icon}</div>
-              <div style={{ fontSize: '0.82rem', fontWeight: 600, letterSpacing: '0.05em', opacity: 0.85 }}>{cat.label}</div>
+              <div style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>{cat.icon}</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.05em', opacity: 0.85 }}>{cat.label}</div>
             </Link>
           ))}
         </div>
@@ -74,17 +95,17 @@ export default function HomePage() {
 
       {/* Featured Properties */}
       {featured.length > 0 && (
-        <div style={{ padding: '4rem', background: '#0a1628' }}>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '2rem' }}>⭐ FEATURED PROPERTIES</h2>
+        <div style={{ padding: '4rem', background: '#0d1b2a' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '2rem' }}>⭐ FEATURED PROPERTIES</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
             {featured.map(p => (
-              <Link key={p.id} to={`/property/${p.id}`} style={{ border: '1px solid #1a2f4e', display: 'block' }}>
-                <div style={{ height: '200px', background: '#0d1f3c', overflow: 'hidden' }}>
+              <Link key={p.id} to={`/property/${p.id}`} style={{ border: '1px solid #1e3a5f', display: 'block' }}>
+                <div style={{ height: '200px', background: '#112240', overflow: 'hidden' }}>
                   {p.image_url
                     ? <img src={p.image_url} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     : <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.3 }}>NO IMAGE</div>}
                 </div>
-                <div style={{ padding: '1.2rem', background: '#0d1f3c' }}>
+                <div style={{ padding: '1.2rem', background: '#112240' }}>
                   <div style={{ fontSize: '0.7rem', letterSpacing: '0.1em', opacity: 0.5, marginBottom: '0.4rem' }}>
                     {p.type?.toUpperCase()} • {p.location}
                   </div>
@@ -98,14 +119,14 @@ export default function HomePage() {
       )}
 
       {/* Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', borderTop: '1px solid #1a2f4e', background: '#0d1f3c' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', borderTop: '1px solid #1e3a5f', background: '#112240' }}>
         {[
           { num: '500+', label: 'PROPERTIES LISTED' },
           { num: '200+', label: 'HAPPY CLIENTS' },
           { num: '10+', label: 'YEARS EXPERIENCE' },
           { num: '5+', label: 'CITIES COVERED' }
         ].map((s, i) => (
-          <div key={i} style={{ padding: '3rem 2rem', textAlign: 'center', borderRight: i < 3 ? '1px solid #1a2f4e' : 'none' }}>
+          <div key={i} style={{ padding: '3rem 2rem', textAlign: 'center', borderRight: i < 3 ? '1px solid #1e3a5f' : 'none' }}>
             <div style={{ fontSize: '2.5rem', fontWeight: 900, color: '#1a56db' }}>{s.num}</div>
             <div style={{ fontSize: '0.72rem', letterSpacing: '0.1em', opacity: 0.5, marginTop: '0.5rem' }}>{s.label}</div>
           </div>
