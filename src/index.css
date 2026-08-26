@@ -1,20 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0a1628;
+  --navy-light: #0d1f3c;
+  --navy-border: #1a2f4e;
+  --blue-accent: #1a56db;
+  --blue-light: #4a9eff;
+  --white: #ffffff;
+}
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #0a0a14;
-  color: #ffffff;
+  background-color: var(--navy);
+  color: var(--white);
   -webkit-font-smoothing: antialiased;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #0a0a14; }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--navy-border); border-radius: 2px; }
 
-::selection { background: #fff; color: #000; }
-
+::selection { background: var(--blue-accent); color: #fff; }
 a { text-decoration: none; color: inherit; }
-
 button { cursor: pointer; }

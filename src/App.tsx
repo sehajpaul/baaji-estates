@@ -1,6 +1,6 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import Navbar from './components/Navbar'
 import HomePage from './pages/HomePage'
 import ListingsPage from './pages/ListingsPage'
 import PropertyDetailPage from './pages/PropertyDetailPage'
@@ -9,7 +9,8 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import ListPropertyPage from './pages/ListPropertyPage'
 import ContactPage from './pages/ContactPage'
-import Navbar from './components/Navbar'
+import AdminPage from './pages/AdminPage'
+import AbroadPage from './pages/AbroadPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -25,12 +26,15 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/listings" element={<ListingsPage />} />
+        <Route path="/listings/:category" element={<ListingsPage />} />
         <Route path="/property/:id" element={<PropertyDetailPage />} />
+        <Route path="/abroad" element={<AbroadPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/list-property" element={<ListPropertyPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
     </>
   )
