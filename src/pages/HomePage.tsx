@@ -12,6 +12,13 @@ const categories = [
   { label: 'Abroad Properties', path: '/abroad', icon: '✈️' },
 ]
 
+const services = [
+  { icon: '🏠', title: 'BUY A PROPERTY', text: 'Browse our curated selection of verified residential properties. Every listing is reviewed and fairly priced by our expert team before it goes live.', cta: 'BROWSE LISTINGS', path: '/listings' },
+  { icon: '🏷️', title: 'SELL YOUR PROPERTY', text: 'Submit your property to us. We review it, verify the asking price, and list it for you. Reach thousands of serious buyers through our platform.', cta: 'GET IN TOUCH', path: '/contact' },
+  { icon: '🔑', title: 'RENT A PROPERTY', text: 'Find commercial and industrial rental properties across Punjab. We connect owners and tenants with transparent terms and verified listings.', cta: 'VIEW RENTALS', path: '/listings/rental' },
+  { icon: '📈', title: 'PROPERTY INVESTMENT', text: 'Looking to invest? We guide you towards plots and projects in growing areas, so your money works for you with honest, expert advice.', cta: 'ENQUIRE NOW', path: '/contact' },
+]
+
 export default function HomePage() {
   const [featured, setFeatured] = useState<any[]>([])
 
@@ -24,55 +31,90 @@ export default function HomePage() {
       .then(({ data }) => setFeatured(data || []))
   }, [])
 
+  useEffect(() => {
+    if (window.location.hash === '#services') {
+      setTimeout(() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }), 100)
+    }
+  }, [])
+
   return (
-    <div style={{ paddingTop: '70px' }}>
-      {/* Hero — with office background */}
+    <div>
+      {/* Hero — office background */}
       <div style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        position: 'relative',
-        overflow: 'hidden',
-        background: '#0d1b2a'
+        minHeight: '100vh', display: 'flex', alignItems: 'center',
+        position: 'relative', overflow: 'hidden', background: 'rgb(10,22,40)'
       }}>
-        {/* Background image with overlay */}
         <div style={{
           position: 'absolute', inset: 0,
           backgroundImage: 'url(/office.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          opacity: 0.3
+          backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat',
+          filter: 'brightness(1.15) contrast(1.05) saturate(1.1)'
         }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(10,22,40,0.55)' }} />
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'linear-gradient(135deg, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.7) 100%)'
+          background: 'linear-gradient(to right, rgba(10,22,40,0.92) 0%, rgba(10,22,40,0.7) 45%, rgba(10,22,40,0.25) 100%)'
         }} />
 
-        {/* Content */}
-        <div style={{ position: 'relative', zIndex: 1, padding: '0 4rem', maxWidth: '750px' }}>
-          <p style={{ letterSpacing: '0.15em', fontSize: '0.82rem', opacity: 0.6, marginBottom: '1.5rem', color: '#4a9eff' }}>
+        <div style={{ position: 'relative', zIndex: 1, padding: '90px 4rem 4rem', maxWidth: '850px' }}>
+          <p style={{ letterSpacing: '0.35em', fontSize: '0.8rem', marginBottom: '1.6rem', color: 'rgba(255,255,255,0.6)' }}>
             BAAJI ESTATES — TRUSTED PROPERTY EXPERTS
           </p>
-          <h1 style={{ fontSize: 'clamp(2.8rem, 7vw, 5.5rem)', fontWeight: 900, lineHeight: 1.05, marginBottom: '2rem' }}>
+          <h1 style={{ fontSize: 'clamp(3rem, 8vw, 6.5rem)', fontWeight: 900, lineHeight: 1.02, marginBottom: '2rem' }}>
             FIND YOUR<br />
-            <span style={{ color: 'transparent', WebkitTextStroke: '2px #1a56db' }}>DREAM</span><br />
+            <span style={{ color: 'transparent', WebkitTextStroke: '2px #5b9bd5' }}>DREAM</span><br />
             PROPERTY
           </h1>
-          <p style={{ fontSize: '1rem', opacity: 0.7, maxWidth: '500px', lineHeight: 1.8, marginBottom: '3rem' }}>
+          <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.8)', maxWidth: '560px', lineHeight: 1.8, marginBottom: '3rem' }}>
             We connect buyers, sellers and renters with the right properties — every listing personally verified and approved by our expert team.
           </p>
-          <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
             <Link to="/listings" style={{
-              border: '2px solid white', padding: '14px 36px',
-              fontWeight: 700, letterSpacing: '0.1em', fontSize: '0.88rem',
+              border: '2px solid white', padding: '16px 40px',
+              fontWeight: 700, letterSpacing: '0.25em', fontSize: '0.85rem',
               background: 'transparent', color: 'white'
             }}>BROWSE LISTINGS →</Link>
             <Link to="/list-property" style={{
-              opacity: 0.7, letterSpacing: '0.1em', fontSize: '0.88rem',
-              alignSelf: 'center', color: 'white'
+              letterSpacing: '0.2em', fontSize: '0.85rem',
+              alignSelf: 'center', color: 'rgba(255,255,255,0.75)'
             }}>LIST YOUR PROPERTY →</Link>
           </div>
+        </div>
+
+        <div style={{
+          position: 'absolute', bottom: '1.5rem', left: '50%', transform: 'translateX(-50%)',
+          textAlign: 'center', zIndex: 1, color: 'rgba(255,255,255,0.5)', fontSize: '0.7rem', letterSpacing: '0.3em'
+        }}>
+          SCROLL
+          <div style={{ width: '1px', height: '40px', background: 'rgba(255,255,255,0.4)', margin: '8px auto 0' }} />
+        </div>
+      </div>
+
+      {/* Services — light section */}
+      <div id="services" style={{ background: '#f4f6fb', color: '#0a1628', padding: '5rem 4rem', scrollMarginTop: '70px' }}>
+        <p style={{ letterSpacing: '0.35em', fontSize: '0.78rem', color: '#6b7a90', marginBottom: '1rem' }}>WHAT WE DO</p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '2rem', flexWrap: 'wrap', marginBottom: '3.5rem' }}>
+          <h2 style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', fontWeight: 900, lineHeight: 1 }}>OUR SERVICES</h2>
+          <p style={{ maxWidth: '440px', color: '#4a5568', lineHeight: 1.8, fontSize: '0.98rem' }}>
+            A full-service real estate agency — helping you buy, sell, rent and invest with honesty and expertise at every step.
+          </p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))', borderTop: '1px solid #dde3ee', borderLeft: '1px solid #dde3ee' }}>
+          {services.map(sv => (
+            <div key={sv.title} style={{
+              position: 'relative', padding: '3rem', borderRight: '1px solid #dde3ee', borderBottom: '1px solid #dde3ee',
+              background: '#f4f6fb'
+            }}>
+              <div style={{
+                position: 'absolute', top: 0, right: 0, width: 0, height: 0,
+                borderTop: '36px solid #0a1628', borderLeft: '36px solid transparent'
+              }} />
+              <div style={{ fontSize: '2.2rem', marginBottom: '2.5rem', opacity: 0.7 }}>{sv.icon}</div>
+              <h3 style={{ fontSize: '1.7rem', fontWeight: 800, marginBottom: '1.2rem' }}>{sv.title}</h3>
+              <p style={{ color: '#4a5568', lineHeight: 1.8, marginBottom: '2rem', fontSize: '0.98rem' }}>{sv.text}</p>
+              <Link to={sv.path} style={{ letterSpacing: '0.25em', fontSize: '0.78rem', fontWeight: 700, color: '#4a5568' }}>{sv.cta} →</Link>
+            </div>
+          ))}
         </div>
       </div>
 
