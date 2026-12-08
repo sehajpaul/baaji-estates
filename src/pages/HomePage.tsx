@@ -5,7 +5,7 @@ import Footer from '../components/Footer'
 
 const services = [
   { icon: '🏠', title: 'BUY A PROPERTY', text: 'Browse our curated selection of verified residential properties. Every listing is reviewed and fairly priced by our expert team before it goes live.', cta: 'BROWSE LISTINGS', path: '/listings' },
-  { icon: '🏷️', title: 'SELL YOUR PROPERTY', text: 'Submit your property to us. We review it, verify the asking price, and list it for you. Reach thousands of serious buyers through our platform.', cta: 'GET IN TOUCH', path: '/contact' },
+  { icon: '🏷️', title: 'SELL YOUR PROPERTY', text: 'Submit your property to us. We review it, verify the asking price, and list it for you. Reach serious buyers through our platform.', cta: 'GET IN TOUCH', path: '/contact' },
   { icon: '🔑', title: 'RENT A PROPERTY', text: 'Find commercial and industrial rental properties across Punjab. We connect owners and tenants with transparent terms and verified listings.', cta: 'VIEW RENTALS', path: '/listings/rental' },
   { icon: '📈', title: 'PROPERTY INVESTMENT', text: 'Looking to invest? We guide you towards plots and projects in growing areas, so your money works for you with honest, expert advice.', cta: 'ENQUIRE NOW', path: '/contact' },
 ]
@@ -133,21 +133,6 @@ export default function HomePage() {
           </div>
         </div>
       )}
-
-      {/* Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', borderTop: '1px solid #1e3a5f', background: '#112240' }}>
-        {[
-          { num: '500+', label: 'PROPERTIES LISTED' },
-          { num: '200+', label: 'HAPPY CLIENTS' },
-          { num: '10+', label: 'YEARS EXPERIENCE' },
-          { num: '5+', label: 'CITIES COVERED' }
-        ].map((s, i) => (
-          <div key={i} style={{ padding: '3rem 2rem', textAlign: 'center', borderRight: i < 3 ? '1px solid #1e3a5f' : 'none' }}>
-            <div style={{ fontSize: '2.5rem', fontWeight: 900, color: '#1a56db' }}>{s.num}</div>
-            <div style={{ fontSize: '0.72rem', letterSpacing: '0.1em', opacity: 0.5, marginTop: '0.5rem' }}>{s.label}</div>
-          </div>
-        ))}
-      </div>
 
       <Footer />
 
