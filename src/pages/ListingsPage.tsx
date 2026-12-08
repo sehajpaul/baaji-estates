@@ -121,7 +121,7 @@ export default function ListingsPage() {
               <div style={{ fontWeight: 800, fontSize: '1.1rem', marginBottom: '0.4rem' }}>LOOKING TO RENT?</div>
               <div style={{ color: '#6b7a90', fontSize: '0.92rem' }}>Browse our rental listings by category.</div>
             </div>
-            <Link to="/listings/rental" style={{
+            <Link to="/rentals" style={{
               border: `1px solid ${border}`, background: 'white', padding: '16px 40px',
               fontWeight: 800, letterSpacing: '0.25em', fontSize: '0.82rem'
             }}>VIEW RENTALS</Link>

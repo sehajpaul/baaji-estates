@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 const buySell = [
   { label: 'Houses For Sale', path: '/listings/house' },
-  { label: 'Houses For Rent', path: '/listings/rental' },
+  { label: 'Houses For Rent', path: '/rentals/residential' },
   { label: 'Flats', path: '/listings/flat' },
   { label: 'Farmhouses', path: '/listings/farmhouse' },
   { label: 'Residential Plots', path: '/listings/residential-plot' },
@@ -15,9 +15,9 @@ const buySell = [
 ]
 
 const rent = [
-  { label: 'Residential', path: '/listings/rental' },
-  { label: 'Commercial', path: '/listings/rental' },
-  { label: 'Industrial', path: '/listings/rental' },
+  { label: 'Residential', path: '/rentals/residential' },
+  { label: 'Commercial', path: '/rentals/commercial' },
+  { label: 'Industrial', path: '/rentals/industrial' },
 ]
 
 const services = [
@@ -100,7 +100,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} Baaji Estates. All rights reserved.</span>
         <span style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
           <Link to="/listings">LISTINGS</Link>
-          <Link to="/listings/rental">RENTALS</Link>
+          <Link to="/rentals">RENTALS</Link>
           <Link to="/#services" onClick={e => goServices(e, '/#services')}>SERVICES</Link>
           <Link to="/contact">CONTACT</Link>
         </span>

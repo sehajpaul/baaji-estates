@@ -11,6 +11,7 @@ import ListPropertyPage from './pages/ListPropertyPage'
 import ContactPage from './pages/ContactPage'
 import AdminPage from './pages/AdminPage'
 import AbroadPage from './pages/AbroadPage'
+import RentalsPage from './pages/RentalsPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -28,6 +29,8 @@ function AppRoutes() {
         <Route path="/listings" element={<ListingsPage />} />
         <Route path="/listings/:category" element={<ListingsPage />} />
         <Route path="/property/:id" element={<PropertyDetailPage />} />
+        <Route path="/rentals" element={<RentalsPage />} />
+        <Route path="/rentals/:type" element={<RentalsPage />} />
         <Route path="/abroad" element={<AbroadPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />

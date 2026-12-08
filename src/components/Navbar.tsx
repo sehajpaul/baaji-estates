@@ -5,7 +5,7 @@ import { supabase, ADMIN_EMAIL } from '../lib/supabase'
 const links = [
   { label: 'HOME', path: '/' },
   { label: 'LISTINGS', path: '/listings' },
-  { label: 'RENTALS', path: '/listings/rental' },
+  { label: 'RENTALS', path: '/rentals' },
   { label: 'SERVICES', path: '/#services' },
   { label: 'CONTACT', path: '/contact' },
 ]
@@ -39,7 +39,7 @@ export default function Navbar() {
   const isHome = location.pathname === '/'
   // Home page: transparent over the office hero, white once you scroll past it.
   // Other pages: solid dark navy.
-  const lightPage = location.pathname.startsWith('/listings')
+  const lightPage = location.pathname.startsWith('/listings') || location.pathname.startsWith('/rentals')
   const light = (isHome && scrolled) || lightPage
   const transparent = isHome && !scrolled
 
@@ -50,7 +50,7 @@ export default function Navbar() {
   const isActive = (path: string) => {
     if (path === '/') return isHome
     if (path === '/#services') return false
-    if (path === '/listings') return location.pathname === '/listings' || (location.pathname.startsWith('/listings/') && !location.pathname.startsWith('/listings/rental'))
+    if (path === '/listings') return location.pathname === '/listings' || location.pathname.startsWith('/listings/')
     return location.pathname.startsWith(path)
   }
 

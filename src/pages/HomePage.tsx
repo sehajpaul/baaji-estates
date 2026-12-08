@@ -6,7 +6,7 @@ import Footer from '../components/Footer'
 const services = [
   { icon: '🏠', title: 'BUY A PROPERTY', text: 'Browse our curated selection of verified residential properties. Every listing is reviewed and fairly priced by our expert team before it goes live.', cta: 'BROWSE LISTINGS', path: '/listings' },
   { icon: '🏷️', title: 'SELL YOUR PROPERTY', text: 'Submit your property to us. We review it, verify the asking price, and list it for you. Reach serious buyers through our platform.', cta: 'GET IN TOUCH', path: '/contact' },
-  { icon: '🔑', title: 'RENT A PROPERTY', text: 'Find commercial and industrial rental properties across Punjab. We connect owners and tenants with transparent terms and verified listings.', cta: 'VIEW RENTALS', path: '/listings/rental' },
+  { icon: '🔑', title: 'RENT A PROPERTY', text: 'Find commercial and industrial rental properties across Punjab. We connect owners and tenants with transparent terms and verified listings.', cta: 'VIEW RENTALS', path: '/rentals' },
   { icon: '📈', title: 'PROPERTY INVESTMENT', text: 'Looking to invest? We guide you towards plots and projects in growing areas, so your money works for you with honest, expert advice.', cta: 'ENQUIRE NOW', path: '/contact' },
 ]
 

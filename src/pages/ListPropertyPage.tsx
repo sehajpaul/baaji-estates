@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 
 const mainTypes = ['House', 'Flat', 'Farmhouse', 'Plot', 'Agricultural Land', 'Commercial Building', 'Industrial Building', 'Rental Property', 'Abroad Property']
 const plotSubTypes = ['Residential Plot', 'Commercial Plot', 'Industrial Plot']
-const rentalSubTypes = ['Commercial Rental', 'Industrial Rental']
+const rentalSubTypes = ['Residential Rental', 'Commercial Rental', 'Industrial Rental']
 
 export default function ListPropertyPage() {
   const [mainType, setMainType] = useState('')
@@ -110,7 +110,7 @@ export default function ListPropertyPage() {
         {mainType === 'Rental Property' && (
           <div style={{ marginBottom: '1.5rem' }}>
             <label style={lbl}>STEP 2 — SELECT RENTAL TYPE</label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.8rem' }}>
               {rentalSubTypes.map(t => (
                 <button key={t} type="button" onClick={() => setSubType(t)} style={typeBtn(subType === t)}>{t}</button>
               ))}
