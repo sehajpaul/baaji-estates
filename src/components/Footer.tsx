@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom'
 const buySell = [
   { label: 'Houses For Sale', path: '/listings/house' },
   { label: 'Houses For Rent', path: '/listings/rental' },
-  { label: 'Flats', path: '/listings' },
-  { label: 'Farmhouses', path: '/listings' },
+  { label: 'Flats', path: '/listings/flat' },
+  { label: 'Farmhouses', path: '/listings/farmhouse' },
   { label: 'Residential Plots', path: '/listings/residential-plot' },
   { label: 'Commercial Plots', path: '/listings/commercial-plot' },
   { label: 'Industrial Plots', path: '/listings/industrial-plot' },
   { label: 'Agricultural Land', path: '/listings/agricultural-land' },
-  { label: 'Commercial Buildings', path: '/listings' },
-  { label: 'Industrial Buildings', path: '/listings' },
+  { label: 'Commercial Buildings', path: '/listings/commercial-building' },
+  { label: 'Industrial Buildings', path: '/listings/industrial-building' },
   { label: 'Abroad Properties', path: '/abroad' },
 ]
 
@@ -90,6 +90,20 @@ export default function Footer() {
             baajiestates@gmail.com
           </a>
         </div>
+      </div>
+
+      <div style={{
+        maxWidth: '1500px', margin: '4rem auto 0', paddingTop: '1.8rem', borderTop: '1px solid rgba(255,255,255,0.12)',
+        display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem',
+        fontSize: '0.78rem', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.4)'
+      }}>
+        <span>© {new Date().getFullYear()} Baaji Estates. All rights reserved.</span>
+        <span style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
+          <Link to="/listings">LISTINGS</Link>
+          <Link to="/listings/rental">RENTALS</Link>
+          <Link to="/#services" onClick={e => goServices(e, '/#services')}>SERVICES</Link>
+          <Link to="/contact">CONTACT</Link>
+        </span>
       </div>
     </footer>
   )

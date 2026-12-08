@@ -39,7 +39,8 @@ export default function Navbar() {
   const isHome = location.pathname === '/'
   // Home page: transparent over the office hero, white once you scroll past it.
   // Other pages: solid dark navy.
-  const light = isHome && scrolled
+  const lightPage = location.pathname.startsWith('/listings')
+  const light = (isHome && scrolled) || lightPage
   const transparent = isHome && !scrolled
 
   const textColor = light ? '#0a1628' : '#ffffff'

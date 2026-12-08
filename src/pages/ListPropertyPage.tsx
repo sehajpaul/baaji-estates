@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
-const mainTypes = ['House', 'Flat', 'Plot', 'Agricultural Land', 'Rental Property', 'Abroad Property']
+const mainTypes = ['House', 'Flat', 'Farmhouse', 'Plot', 'Agricultural Land', 'Commercial Building', 'Industrial Building', 'Rental Property', 'Abroad Property']
 const plotSubTypes = ['Residential Plot', 'Commercial Plot', 'Industrial Plot']
 const rentalSubTypes = ['Commercial Rental', 'Industrial Rental']
 
@@ -88,7 +88,7 @@ export default function ListPropertyPage() {
               <button key={t} type="button"
                 onClick={() => { setMainType(t); setSubType(''); setForm({}) }}
                 style={typeBtn(mainType === t)}>
-                {t === 'House' ? '🏠' : t === 'Flat' ? '🏙️' : t === 'Plot' ? '📐' : t === 'Agricultural Land' ? '🌾' : t === 'Rental Property' ? '🔑' : '✈️'} {t}
+                {t === 'House' ? '🏠' : t === 'Flat' ? '🏙️' : t === 'Plot' ? '📐' : t === 'Farmhouse' ? '🏡' : t === 'Commercial Building' ? '🏢' : t === 'Industrial Building' ? '🏭' : t === 'Agricultural Land' ? '🌾' : t === 'Rental Property' ? '🔑' : '✈️'} {t}
               </button>
             ))}
           </div>
@@ -186,7 +186,7 @@ export default function ListPropertyPage() {
             )}
 
             {/* Size fields — House, Flat, Plot, Rental */}
-            {(mainType === 'House' || mainType === 'Flat' || mainType === 'Plot' || mainType === 'Rental Property') && (
+            {(mainType === 'House' || mainType === 'Flat' || mainType === 'Farmhouse' || mainType === 'Plot' || mainType === 'Commercial Building' || mainType === 'Industrial Building' || mainType === 'Rental Property') && (
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem' }}>
                 <div>
                   <label style={lbl}>SIZE / AREA</label>
