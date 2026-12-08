@@ -3,16 +3,6 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import Footer from '../components/Footer'
 
-const categories = [
-  { label: 'Houses', path: '/listings/house', icon: '🏠' },
-  { label: 'Residential Plots', path: '/listings/residential-plot', icon: '📐' },
-  { label: 'Commercial Plots', path: '/listings/commercial-plot', icon: '🏢' },
-  { label: 'Industrial Plots', path: '/listings/industrial-plot', icon: '🏭' },
-  { label: 'Agricultural Land', path: '/listings/agricultural-land', icon: '🌾' },
-  { label: 'Rental Properties', path: '/listings/rental', icon: '🔑' },
-  { label: 'Abroad Properties', path: '/abroad', icon: '✈️' },
-]
-
 const services = [
   { icon: '🏠', title: 'BUY A PROPERTY', text: 'Browse our curated selection of verified residential properties. Every listing is reviewed and fairly priced by our expert team before it goes live.', cta: 'BROWSE LISTINGS', path: '/listings' },
   { icon: '🏷️', title: 'SELL YOUR PROPERTY', text: 'Submit your property to us. We review it, verify the asking price, and list it for you. Reach thousands of serious buyers through our platform.', cta: 'GET IN TOUCH', path: '/contact' },
@@ -115,23 +105,6 @@ export default function HomePage() {
               <p style={{ color: '#4a5568', lineHeight: 1.8, marginBottom: '2rem', fontSize: '0.98rem' }}>{sv.text}</p>
               <Link to={sv.path} style={{ letterSpacing: '0.25em', fontSize: '0.78rem', fontWeight: 700, color: '#4a5568' }}>{sv.cta} →</Link>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Categories */}
-      <div style={{ background: '#112240', borderTop: '1px solid #1e3a5f', borderBottom: '1px solid #1e3a5f', padding: '3rem 4rem' }}>
-        <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '2rem', letterSpacing: '0.05em' }}>BROWSE BY CATEGORY</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '1rem' }}>
-          {categories.map(cat => (
-            <Link key={cat.path} to={cat.path} style={{
-              background: '#0d1b2a', border: '1px solid #1e3a5f',
-              padding: '1.5rem 1rem', textAlign: 'center',
-              transition: 'border-color 0.2s, background 0.2s'
-            }}>
-              <div style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>{cat.icon}</div>
-              <div style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.05em', opacity: 0.85 }}>{cat.label}</div>
-            </Link>
           ))}
         </div>
       </div>
