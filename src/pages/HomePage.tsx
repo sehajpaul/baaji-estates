@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import Footer from '../components/Footer'
 
 const categories = [
   { label: 'Houses', path: '/listings/house', icon: '🏠' },
@@ -174,6 +175,8 @@ export default function HomePage() {
           </div>
         ))}
       </div>
+
+      <Footer />
 
       {/* WhatsApp */}
       <a href="https://wa.me/918146847700" target="_blank" rel="noreferrer" style={{
