@@ -6,7 +6,7 @@ const links = [
   { label: 'HOME', path: '/' },
   { label: 'LISTINGS', path: '/listings' },
   { label: 'RENTALS', path: '/rentals' },
-  { label: 'SERVICES', path: '/#services' },
+  { label: 'SERVICES', path: '/services' },
   { label: 'CONTACT', path: '/contact' },
 ]
 
@@ -39,7 +39,7 @@ export default function Navbar() {
   const isHome = location.pathname === '/'
   // Home page: transparent over the office hero, white once you scroll past it.
   // Other pages: solid dark navy.
-  const lightPage = location.pathname.startsWith('/listings') || location.pathname.startsWith('/rentals')
+  const lightPage = ['/listings', '/rentals', '/services', '/contact', '/login', '/forgot-password', '/reset-password'].some(r => location.pathname.startsWith(r))
   const light = (isHome && scrolled) || lightPage
   const transparent = isHome && !scrolled
 
@@ -49,7 +49,6 @@ export default function Navbar() {
 
   const isActive = (path: string) => {
     if (path === '/') return isHome
-    if (path === '/#services') return false
     if (path === '/listings') return location.pathname === '/listings' || location.pathname.startsWith('/listings/')
     return location.pathname.startsWith(path)
   }
@@ -57,16 +56,6 @@ export default function Navbar() {
   const handleSignOut = async () => {
     await supabase.auth.signOut()
     navigate('/')
-  }
-
-  const goTo = (e: React.MouseEvent, path: string) => {
-    if (path !== '/#services') return
-    e.preventDefault()
-    if (isHome) {
-      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
-    } else {
-      navigate('/#services')
-    }
   }
 
   return (
@@ -84,7 +73,7 @@ export default function Navbar() {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '2.6rem', flexWrap: 'wrap', justifyContent: 'center' }}>
         {links.map(l => (
-          <Link key={l.label} to={l.path} onClick={e => goTo(e, l.path)} style={{
+          <Link key={l.label} to={l.path} style={{
             fontSize: '0.82rem', letterSpacing: '0.18em',
             fontWeight: isActive(l.path) ? 700 : 400,
             opacity: isActive(l.path) ? 1 : 0.75,

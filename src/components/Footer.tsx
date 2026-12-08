@@ -21,7 +21,7 @@ const rent = [
 ]
 
 const services = [
-  { label: 'Our Services', path: '/#services' },
+  { label: 'Our Services', path: '/services' },
   { label: 'Contact Us', path: '/contact' },
   { label: 'List Property', path: '/list-property' },
 ]
@@ -40,14 +40,6 @@ const link: React.CSSProperties = {
 }
 
 export default function Footer() {
-  const goServices = (e: React.MouseEvent, path: string) => {
-    if (path !== '/#services') return
-    if (window.location.pathname === '/') {
-      e.preventDefault()
-      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
   return (
     <footer style={{ background: '#0b1426', color: 'white', padding: '5rem 5.5rem 4rem' }}>
       <div style={{
@@ -71,7 +63,7 @@ export default function Footer() {
           {rent.map(l => <Link key={l.label} to={l.path} style={link}>{l.label}</Link>)}
           <div style={{ ...heading, marginTop: '3rem' }}>SERVICES</div>
           {services.map(l => (
-            <Link key={l.label} to={l.path} onClick={e => goServices(e, l.path)} style={link}>{l.label}</Link>
+            <Link key={l.label} to={l.path} style={link}>{l.label}</Link>
           ))}
         </div>
 
@@ -101,7 +93,7 @@ export default function Footer() {
         <span style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
           <Link to="/listings">LISTINGS</Link>
           <Link to="/rentals">RENTALS</Link>
-          <Link to="/#services" onClick={e => goServices(e, '/#services')}>SERVICES</Link>
+          <Link to="/services">SERVICES</Link>
           <Link to="/contact">CONTACT</Link>
         </span>
       </div>
